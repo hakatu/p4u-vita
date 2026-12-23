@@ -60,5 +60,8 @@ ux0:data/p4u_fps.txt
 ```
 Results are appended every 120 frames to `ux0:data/p4u_fps_out.txt`.
 
+## License
+The scripts and documentation in this repository are licensed under the [MIT License](LICENSE). This license does **not** cover any game-derived binary contents inside `p4u-vita.vpk` or any third-party intellectual property.
+
 ## Disclaimer
 This project is an unofficial fan-made port for preservation and educational purposes. *Persona 4 Arena Ultimax* and related trademarks belong to ATLUS / Arc System Works / SEGA.
