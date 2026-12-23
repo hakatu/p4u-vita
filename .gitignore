@@ -1,0 +1,15 @@
+# Never commit game dumps, extracted assets, or generated data folders
+*.iso
+*.xex
+*.exe
+*.pac
+*.wmv
+*.hip
+*.abc
+*.psp2dmp
+out/
+data/
+assets/
+saves/
+__pycache__/
+*.pyc
