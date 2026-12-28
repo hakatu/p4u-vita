@@ -9,14 +9,26 @@ Clean release package for the **Persona 4 Arena Ultimax** (`P4UR00021`) static-r
 - `scripts/prepare_data.py` — Standalone Python 3 datafile creator that extracts `ux0:data/p4u/` directly from an Xbox 360 ISO (raw disc or trimmed XISO).
 - `scripts/xdvdfs.py` — Zero-dependency Xbox 360 XDVDFS reader used by `prepare_data.py`.
 
-## Performance (Verified on Real PS TV Hardware)
-| Screen / Mode | FPS | Notes |
-|---|---:|---|
-| Active 1v1 Arcade R1 combat | **31.7 FPS** avg (**37.8–38.6 FPS** non-refresh) | Full HUD, both fighters, 3D stage, Rise announcer |
-| Tutorial R1 (heavy script logic) | **30.1 FPS** non-refresh (**28.3 FPS** avg) | Full HUD, reflections, 3D gym stage |
-| Arcade R1 intro | **39.8 FPS** | Median frame time 16.5–17.3 ms |
-| Character Select | **49.4 FPS** | Crisp filmstrip thumbnails (`dxt_step=2`) |
-| Menus | **88.8 FPS** | Smooth navigation |
+## What's New in v1.3
+- **Versus is playable at 30+ FPS.** Fights used to draw at 13–27 FPS. They now average 41–50 FPS, depending on the stage.
+- **Sound fixed:** voices and effects no longer repeat or play too low.
+- **Crashes and freezes fixed:** the Versus character select crash, plus crashes and freezes during longer fight sessions.
+- **Graphics fixes:** character shading, story backgrounds and name plates, and stage parts that stayed black.
+- The intro no longer plays twice.
+
+## Performance (Measured on Real PS TV Hardware)
+Computer-controlled fights at the standard 444 MHz clock. "Slowest" is the slowest stretch of about one second during a fight. Short loading pauses as a fight or round starts are not counted.
+
+| Mode | Average | Slowest | Notes |
+|---|---:|---:|---|
+| Versus (10 stages, different opponents) | **41–50 FPS** | about 30 FPS | Game speed 98–101% |
+| Score Attack | **41 FPS** | 30 FPS | Measured on an earlier test build |
+| Golden Arena | **38–39 FPS** | 27 FPS | About 3% of fight time is under 30 FPS |
+
+### Known issues
+- Golden Arena can dip to 26–30 FPS in the heaviest fights.
+- One test session had four short freezes of 0.3–0.4 seconds. The cause is not known yet.
+- Tested on PS TV only. Reports from a handheld PS Vita are welcome.
 
 ## Requirements
 - Modded PS Vita or PS TV (HENkaku / Enso, VitaShell).
