@@ -9,25 +9,30 @@ Clean release package for the **Persona 4 Arena Ultimax** (`P4UR00021`) static-r
 - `scripts/prepare_data.py` — Standalone Python 3 datafile creator that extracts `ux0:data/p4u/` directly from an Xbox 360 ISO (raw disc or trimmed XISO).
 - `scripts/xdvdfs.py` — Zero-dependency Xbox 360 XDVDFS reader used by `prepare_data.py`.
 
-## What's New in v1.3
-- **Versus is playable at 30+ FPS.** Fights used to draw at 13–27 FPS. They now average 41–50 FPS, depending on the stage.
-- **Sound fixed:** voices and effects no longer repeat or play too low.
-- **Crashes and freezes fixed:** the Versus character select crash, plus crashes and freezes during longer fight sessions.
-- **Graphics fixes:** character shading, story backgrounds and name plates, and stage parts that stayed black.
-- The intro no longer plays twice.
+## What's New in v1.4
+- **Freezes fixed:** with `p4u_fps.txt` on the memory card, v1.3 could stop for 0.3–0.4 seconds again and again. The FPS log no longer holds up the game.
+- **Flicker fixed:** black patterns no longer flash at the bottom of the screen, and the black bars of the fight intro are steady.
+- **Missing effects fixed:** Yukari's arrows and the wind of her Persona are visible.
+- **Shadow Frenzy fixed:** the floor no longer turns black, and the screen gets its sepia color.
+- **Faster in heavy fights:** fewer and smaller dips below 30 FPS.
+
+### From v1.3
+- Versus playable at 30+ FPS on average, voices and effects at the right pitch, the Versus character select crash fixed, and the intro plays once.
 
 ## Performance (Measured on Real PS TV Hardware)
-Computer-controlled fights at the standard 444 MHz clock. "Slowest" is the slowest stretch of about one second during a fight. Short loading pauses as a fight or round starts are not counted.
+Computer-controlled fights at the standard 444 MHz clock. "Slowest" is the slowest stretch of about one second.
 
-| Mode | Average | Slowest | Notes |
+| Mode | Average | Slowest | Time under 30 FPS |
 |---|---:|---:|---|
-| Versus (10 stages, different opponents) | **41–50 FPS** | about 30 FPS | Game speed 98–101% |
-| Score Attack | **41 FPS** | 30 FPS | Measured on an earlier test build |
-| Golden Arena | **38–39 FPS** | 27 FPS | About 3% of fight time is under 30 FPS |
+| Versus (all 13 stages) | **41–50 FPS** | 26–34 FPS, depending on the stage | 0–4% |
+| Golden Arena | **39–41 FPS** | 20 FPS, for a moment as a round starts | 2–5% |
+| Arcade | **42 FPS** | 25 FPS | about 7% (one short run) |
+| Score Attack | **42 FPS** | 30 FPS, not counting one loading pause | about 1% (one short run) |
 
 ### Known issues
-- Golden Arena can dip to 26–30 FPS in the heaviest fights.
-- One test session had four short freezes of 0.3–0.4 seconds. The cause is not known yet.
+- Heavy fights can still dip to 25–29 FPS for a moment.
+- Training, Challenge and Story were not measured on this version.
+- The Shadow Frenzy fix was seen working on 11 of the 13 stages. The effect did not come up in tests on the other two.
 - Tested on PS TV only. Reports from a handheld PS Vita are welcome.
 
 ## Requirements
@@ -65,12 +70,14 @@ ux0:data/p4u/
 1. Copy `p4u-vita.vpk` to `ux0:` and install it via **VitaShell**.
 2. Launch **Persona 4 Arena Ultimax** from the LiveArea homescreen!
 
+**Updating from an older version:** install the new VPK over the old one. `ux0:data/p4u/`, including your saves, stays as it is.
+
 ## Optional Release-Mode FPS Logging
 To log periodic FPS without enabling debug mode, create an empty file at:
 ```text
 ux0:data/p4u_fps.txt
 ```
-Results are appended every 120 frames to `ux0:data/p4u_fps_out.txt`.
+The game measures every 120 frames and adds the results to `ux0:data/p4u_fps_out.txt` about every 10 seconds.
 
 ## License
 The scripts and documentation in this repository are licensed under the [MIT License](LICENSE). This license does **not** cover any game-derived binary contents inside `p4u-vita.vpk` or any third-party intellectual property.
