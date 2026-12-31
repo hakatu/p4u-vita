@@ -1,0 +1,40 @@
+name: Report an issue
+description: Report a crash, gameplay bug, graphics or audio issue, or performance problem.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe what you saw, what you expected, and any exact error message.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Port version
+      placeholder: "Example: v1.4"
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - PS Vita (handheld)
+        - PlayStation TV (PSTV)
+        - Vita3K
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: When does it happen?
+      description: List the steps if you know them. Include the mode, stage, characters, round, and how often it happens when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, video, logs, or additional details
+      description: Attach anything that shows the problem. For performance reports, include the FPS and where it drops if you measured it. Please leave out game files and personal information.
